@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${DB_USER:-rahul}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_DB: ${DB_NAME:-rahullore}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  backend:
+    build:
+      context: ../backend
+    depends_on:
+      - postgres
+    environment:
+      - ConnectionStrings__Default=${DATABASE_URL}
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - '5000:80'
+
+  frontend:
+    build:
+      context: ../frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://localhost:5000/api
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,26 @@
+# Node
+node_modules/
+npm-debug.log
+.output/
+
+# Nuxt build
+.nuxt/
+.vercel/
+
+# logs
+logs/
+*.log
+
+# dotenv
+.env
+
+# Visual Studio
+**/bin/
+**/obj/
+.vs/
+
+# JetBrains Rider
+.idea/
+
+# Docker
+.docker/
