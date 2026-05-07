@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "verify-gh-and-remote",
+			"type": "shell",
+			"command": "gh auth status && git remote -v && git remote set-url origin git@github.com:rahullore/mysite.git && echo '--- after ---' && git remote -v",
+			"isBackground": false
+		},
+		{
+			"label": "run-initial-setup-flow",
+			"type": "shell",
+			"command": "bash .github/scripts/run_initial_setup.sh",
+			"isBackground": false
+		}
+	]
+}
