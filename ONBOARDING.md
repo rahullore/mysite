@@ -48,3 +48,4 @@ Basic deploy flow (manual on VPS)
 - Build images locally or in CI and push to container registry.
 - On VPS: `docker-compose pull && docker-compose up -d`.
 - Run migrations: `docker-compose run --rm backend dotnet ef database update`.
+-test check in
